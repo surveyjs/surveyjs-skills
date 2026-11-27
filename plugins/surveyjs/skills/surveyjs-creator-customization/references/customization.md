@@ -183,18 +183,36 @@ The event was called `onShowingProperty` before v2, and snippets written for it 
 
 ### Overriding default values
 
+Set `surveyOptions.propertyDefaults` in the `SurveyCreatorModel` constructor options to
+override defaults for the survey in Designer and Preview. Use registered SurveyJS class names
+as keys. For a property omitted from the survey JSON, SurveyJS looks for a default on the
+element's class, then on its parent classes, and falls back to the `Serializer` default.
+See [Override Default Property Values](https://surveyjs.io/survey-creator/documentation/property-grid-customization.md#override-default-property-values).
+
+The following example makes every row in a Single-Select Matrix question required by default.
+
 ```js
-Serializer.getProperty("matrix", "eachRowRequired").defaultValue = true;
+import { SurveyCreatorModel } from "survey-creator-core";
+
+const surveyOptions = {
+  propertyDefaults: {
+    matrix: { eachRowRequired: true }
+  }
+};
+
+const creator = new SurveyCreatorModel({ surveyOptions });
+creator.JSON = surveyJson;
 ```
 
-**These defaults are not written into the survey JSON.** They change what the designer starts
-with, nothing more — so the same code must also run in the application that renders the form,
-or the runtime behaviour will not match what the author configured. If that split is
-unwelcome, assign the values from a Creator event when the element is created instead, so they
-land in the JSON.
+Survey Creator omits values that match the configured defaults from the saved survey JSON.
+To apply the same defaults when rendering that JSON with Form Library, pass the same options
+to `new SurveyModel(surveyJson, surveyOptions)`. To save an initial property value in the
+survey JSON, assign a value that differs from the default in an element creation event.
+See [Customize Survey Elements on Creation](https://surveyjs.io/survey-creator/documentation/customize-survey-creation-process#customize-survey-elements-on-creation).
 
-Localizable defaults (button captions and similar) go through the locale strings rather than
-the serializer:
+Use `getLocaleStrings` from `survey-core` to override default button captions and other
+locale-backed defaults. Apply the same locale overrides in the application that renders the
+survey.
 
 ```js
 import { getLocaleStrings } from "survey-core";
