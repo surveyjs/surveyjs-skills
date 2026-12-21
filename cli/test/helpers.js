@@ -13,6 +13,8 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import process from "node:process";
 
+import { cliVersion } from "../src/manifest.js";
+
 export const TEST_DIR = dirname(fileURLToPath(import.meta.url));
 export const CLI_ROOT = resolve(TEST_DIR, "..");
 export const FIXTURES = join(TEST_DIR, "fixtures");
@@ -73,14 +75,23 @@ export function exists(root, rel) {
   return existsSync(join(root, ...rel.split("/")));
 }
 
-/** Golden-file compare. Set UPDATE_GOLDEN=1 to rewrite the expectation. */
+/**
+ * Golden-file compare. Set UPDATE_GOLDEN=1 to rewrite the expectation.
+ * The CLI's own version is replaced with a placeholder, so bumping it in package.json
+ * (as every release does) does not invalidate the goldens.
+ */
 export function matchGolden(name, actual, assert) {
   const path = join(GOLDEN, `${name}.json`);
-  const serialized = `${JSON.stringify(actual, null, 2)}\n`;
+  const version = `surveyjs-cli ${cliVersion()}`;
+  const serialized = `${JSON.stringify(actual, null, 2)}\n`.replaceAll(version, "surveyjs-cli <version>");
   if (process.env.UPDATE_GOLDEN === "1" || !existsSync(path)) {
     mkdirSync(GOLDEN, { recursive: true });
     writeFileSync(path, serialized, "utf8");
     return;
   }
-  assert.deepStrictEqual(actual, JSON.parse(readFileSync(path, "utf8")), `golden mismatch: test/golden/${name}.json`);
+  assert.deepStrictEqual(
+    JSON.parse(serialized),
+    JSON.parse(readFileSync(path, "utf8")),
+    `golden mismatch: test/golden/${name}.json`
+  );
 }
