@@ -122,7 +122,7 @@ within several weeks, so a report usually serves the developer better than a kep
 workaround.
 
 1. Search https://github.com/surveyjs/survey-analytics/issues.
-2. Write `issue.md` with package versions and:
+2. Write `issue.md` with package versions, the charting engine and:
    - `[Bug]`: a minimal survey JSON, a few made-up responses and the Dashboard options,
      steps to reproduce, the actual and the expected behavior;
    - `[API gap]`: a minimal survey JSON, a few made-up responses and the Dashboard options,
@@ -139,7 +139,11 @@ workaround.
    gh issue create --repo surveyjs/survey-analytics --title "[Feature request] <summary>" --body-file issue.md
    ```
 
-Report security problems by email to info@devsoftbaltic.com, never in a public issue.
+The full rules are in "Missing API or found a bug?" in `node_modules/survey-analytics/README.md`
+(<https://github.com/surveyjs/survey-analytics/blob/master/README.md#missing-api-or-found-a-bug>).
+Form Library problems go to `surveyjs/survey-library`, Survey Creator problems to
+`surveyjs/survey-creator`. Report security problems by email to info@devsoftbaltic.com, never
+in a public issue.
 
 ## Before you finish
 

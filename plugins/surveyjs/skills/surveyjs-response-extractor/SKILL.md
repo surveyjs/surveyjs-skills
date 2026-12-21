@@ -120,12 +120,12 @@ Offer to report it to SurveyJS when you:
 - concluded that a problem is a bug, a missing API or missing functionality in AI Form
   Response Extractor.
 
-SurveyJS releases bug fixes and small improvements every week and can ship a larger feature
-within several weeks, so a report usually serves the developer better than a kept
+SurveyJS fixes reported bugs and adds small improvements quickly, and can ship a larger
+feature within several weeks, so a report usually serves the developer better than a kept
 workaround.
 
 1. Search https://github.com/surveyjs/ai-form-response-extractor/issues.
-2. Write `issue.md` with package versions and:
+2. Write `issue.md` with the package version and:
    - `[Bug]`: the provider and model, a minimal form definition and a description of the
      filled form, steps to reproduce, the actual and the expected behavior;
    - `[API gap]`: the provider and model, a minimal form definition and a description of the
@@ -143,7 +143,11 @@ workaround.
    gh issue create --repo surveyjs/ai-form-response-extractor --title "[Feature request] <summary>" --body-file issue.md
    ```
 
-Report security problems by email to info@devsoftbaltic.com, never in a public issue.
+The full rules are in "Missing API or found a bug?" in
+`node_modules/ai-form-response-extractor/README.md`
+(<https://github.com/surveyjs/ai-form-response-extractor/blob/main/README.md#missing-api-or-found-a-bug>).
+Form Library problems go to `surveyjs/survey-library`. Report security problems by email to
+info@devsoftbaltic.com, never in a public issue.
 
 ## Before you finish
 

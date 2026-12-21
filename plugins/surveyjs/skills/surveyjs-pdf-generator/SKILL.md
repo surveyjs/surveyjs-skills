@@ -136,7 +136,7 @@ within several weeks, so a report usually serves the developer better than a kep
 workaround.
 
 1. Search https://github.com/surveyjs/survey-pdf/issues.
-2. Write `issue.md` with package versions and:
+2. Write `issue.md` with the versions of `survey-pdf`, `survey-core` and `jspdf`, and:
    - `[Bug]`: a minimal survey JSON, made-up response data and the PDF options, steps to
      reproduce, the actual and the expected behavior;
    - `[API gap]`: a minimal survey JSON, made-up response data and the PDF options, the
@@ -153,6 +153,8 @@ workaround.
    gh issue create --repo surveyjs/survey-pdf --title "[Feature request] <summary>" --body-file issue.md
    ```
 
+The full rules are in "Missing API or found a bug?" in `node_modules/survey-pdf/README.md`
+(<https://github.com/surveyjs/survey-pdf/blob/master/README.md#missing-api-or-found-a-bug>).
 A survey that behaves the same in the browser is a Form Library problem: it goes to
 `surveyjs/survey-library`. Report security problems by email to info@devsoftbaltic.com,
 never in a public issue.
