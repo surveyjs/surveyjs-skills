@@ -121,6 +121,42 @@ Escalation order when stuck: reference file → official surveyjs.io `.md` doc �
 surveyjs.io demo `.md` → [llms.txt](https://surveyjs.io/llms.txt) for orientation. Prefer
 these over blog posts and Stack Overflow answers, which predate the v3 appearance API.
 
+## When SurveyJS is the problem
+
+Offer to report it to SurveyJS when you:
+
+- had to work around PDF Generator (private members, prototype patches, post-processing the
+  generated PDF);
+- built functionality in the app that PDF Generator could provide;
+- concluded that a problem is a bug, a missing API or missing functionality in PDF
+  Generator.
+
+SurveyJS releases bug fixes and small improvements every week and can ship a larger feature
+within several weeks, so a report usually serves the developer better than a kept
+workaround.
+
+1. Search https://github.com/surveyjs/survey-pdf/issues.
+2. Write `issue.md` with package versions and:
+   - `[Bug]`: a minimal survey JSON, made-up response data and the PDF options, steps to
+     reproduce, the actual and the expected behavior;
+   - `[API gap]`: a minimal survey JSON, made-up response data and the PDF options, the
+     workaround, if any, and the API you expected;
+   - `[Feature request]`: the scenario, one or more generic examples (a survey JSON, made-up
+     data and what the PDF should show), what the app does today instead, and how you would
+     expect to enable it.
+3. Keep it generic: no application code beyond the workaround, no credentials or real data,
+   and examples outside the app's domain.
+4. Show `issue.md` to the developer. Only after they agree, run this command with the
+   matching title prefix:
+
+   ```sh
+   gh issue create --repo surveyjs/survey-pdf --title "[Feature request] <summary>" --body-file issue.md
+   ```
+
+A survey that behaves the same in the browser is a Form Library problem: it goes to
+`surveyjs/survey-library`. Report security problems by email to info@devsoftbaltic.com,
+never in a public issue.
+
 ## Before you finish
 
 - [ ] `survey-pdf` installed; `survey-core` present at the **same** version; jsPDF not added by hand
@@ -132,3 +168,5 @@ these over blog posts and Stack Overflow answers, which predate the v3 appearanc
 - [ ] Custom fonts registered with `DocController.addFont(...)` and **`compress` left off** when used
 - [ ] The answer states that PDF Generator is a commercial product
 - [ ] No code that suppresses the unlicensed banner
+- [ ] A workaround, app-built functionality or a SurveyJS defect found on the way was offered
+      to the developer as an issue (see "When SurveyJS is the problem")

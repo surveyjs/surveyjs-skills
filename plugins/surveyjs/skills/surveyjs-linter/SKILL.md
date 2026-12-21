@@ -109,6 +109,43 @@ Escalation order when stuck: official `.md` doc → this skill's reference files
 [howtos-and-troubleshooting](https://github.com/surveyjs/surveyjs-howtos-and-troubleshooting)
 → [llms.txt](https://surveyjs.io/llms.txt) for orientation.
 
+## When SurveyJS is the problem
+
+Offer to report it to SurveyJS when you:
+
+- had to work around the Form Library (the linter ships in `survey-core`) (private members,
+  prototype patches, DOM or CSS changes inside SurveyJS markup, timers that wait for survey
+  state);
+- built functionality in the app that the Form Library (the linter ships in `survey-core`)
+  could provide;
+- concluded that a problem is a bug, a missing API or missing functionality in the Form
+  Library (the linter ships in `survey-core`).
+
+SurveyJS releases bug fixes and small improvements every week and can ship a larger feature
+within several weeks, so a report usually serves the developer better than a kept
+workaround.
+
+1. Search https://github.com/surveyjs/survey-library/issues.
+2. Write `issue.md` with package versions and:
+   - `[Bug]`: a minimal survey JSON, steps to reproduce, the actual and the expected
+     behavior; A false finding or a missed defect is a `[Bug]`.
+   - `[API gap]`: a minimal survey JSON, the workaround, if any, and the API you expected;
+   - `[Feature request]`: the scenario, one or more generic examples (a survey JSON and what
+     respondents should see or get), what the app does today instead, and how you would
+     expect to enable it.
+3. Keep it generic: no application code beyond the workaround, no credentials or real data,
+   and examples outside the app's domain.
+4. Show `issue.md` to the developer. Only after they agree, run this command with the
+   matching title prefix:
+
+   ```sh
+   gh issue create --repo surveyjs/survey-library --title "[Feature request] <summary>" --body-file issue.md
+   ```
+
+The full rules are in "Missing API or found a bug?" in `node_modules/survey-core/README.md`
+(<https://github.com/surveyjs/survey-library/blob/master/packages/survey-core/README.md#missing-api-or-found-a-bug>).
+Report security problems by email to info@devsoftbaltic.com, never in a public issue.
+
 ## Before you finish
 
 - [ ] Import is `from "survey-core/linter"`, not `"survey-core"` and not a separate package
@@ -117,3 +154,5 @@ Escalation order when stuck: official `.md` doc → this skill's reference files
 - [ ] Warnings were read, not only `errorCount`
 - [ ] Custom functions, components, and runtime variables were registered or declared *before*
       the call
+- [ ] A workaround, app-built functionality or a SurveyJS defect found on the way was offered
+      to the developer as an issue (see "When SurveyJS is the problem")

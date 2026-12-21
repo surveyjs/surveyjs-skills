@@ -110,6 +110,41 @@ workflow overview doc → [llms.txt](https://surveyjs.io/llms.txt) for orientati
 package is young and its API moves faster than blog posts — prefer the repository over
 anything secondhand.
 
+## When SurveyJS is the problem
+
+Offer to report it to SurveyJS when you:
+
+- had to work around AI Form Response Extractor (private members, patched prompts or
+  providers, fixing its output in post-processing);
+- built functionality in the app that AI Form Response Extractor could provide;
+- concluded that a problem is a bug, a missing API or missing functionality in AI Form
+  Response Extractor.
+
+SurveyJS releases bug fixes and small improvements every week and can ship a larger feature
+within several weeks, so a report usually serves the developer better than a kept
+workaround.
+
+1. Search https://github.com/surveyjs/ai-form-response-extractor/issues.
+2. Write `issue.md` with package versions and:
+   - `[Bug]`: the provider and model, a minimal form definition and a description of the
+     filled form, steps to reproduce, the actual and the expected behavior;
+   - `[API gap]`: the provider and model, a minimal form definition and a description of the
+     filled form, the workaround, if any, and the API you expected;
+   - `[Feature request]`: the scenario, one or more generic examples (a form definition, a
+     made-up filled form and the expected output), what the app does today instead, and how
+     you would expect to enable it.
+3. Keep it generic: no application code beyond the workaround, no credentials or real data,
+   and examples outside the app's domain. Never attach a real scan or photo: it holds
+   respondents' personal data.
+4. Show `issue.md` to the developer. Only after they agree, run this command with the
+   matching title prefix:
+
+   ```sh
+   gh issue create --repo surveyjs/ai-form-response-extractor --title "[Feature request] <summary>" --body-file issue.md
+   ```
+
+Report security problems by email to info@devsoftbaltic.com, never in a public issue.
+
 ## Before you finish
 
 - [ ] Extraction code runs server-side on Node ≥ 18; nothing from the package is imported
@@ -124,3 +159,5 @@ anything secondhand.
 - [ ] The answer states where document images are sent for the chosen provider and, for
       Ollama, that processing stays on the user's infrastructure
 - [ ] No license-key or activation code — the product is MIT
+- [ ] A workaround, app-built functionality or a SurveyJS defect found on the way was offered
+      to the developer as an issue (see "When SurveyJS is the problem")

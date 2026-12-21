@@ -164,6 +164,47 @@ maps a brandbook's widget names ("inputs", "selects", "sliders") to these types.
 - Composite — [`matrix`](references/controls/matrix.md), [`matrixdropdown`](references/controls/matrixdropdown.md), [`matrixdynamic`](references/controls/matrixdynamic.md), [`paneldynamic`](references/controls/paneldynamic.md)
 - Display content (`html`, `image`, `expression`, `imagemap`) — [display-content.md](references/controls/display-content.md)
 
+## When SurveyJS is the problem
+
+Offer to report it to SurveyJS when you:
+
+- had to work around the Form Library or Survey Creator (private members, prototype patches,
+  CSS that targets SurveyJS markup instead of design tokens, timers that wait for survey
+  state);
+- built functionality in the app that the Form Library or Survey Creator could provide;
+- concluded that a problem is a bug, a missing API or missing functionality in the Form
+  Library or Survey Creator.
+
+SurveyJS releases bug fixes and small improvements every week and can ship a larger feature
+within several weeks, so a report usually serves the developer better than a kept
+workaround.
+
+1. Search https://github.com/surveyjs/survey-library/issues for survey styling, or
+   https://github.com/surveyjs/survey-creator/issues for the builder's own UI.
+2. Write `issue.md` with package versions and:
+   - `[Bug]`: a minimal survey JSON and the theme JSON, steps to reproduce, the actual and
+     the expected behavior;
+   - `[API gap]`: a minimal survey JSON and the theme JSON, the workaround, if any, and the
+     API you expected;
+   - `[Feature request]`: the scenario, one or more generic examples (a theme JSON and what
+     respondents should see), what the app does today instead, and how you would expect to
+     enable it.
+3. Keep it generic: no application code beyond the workaround, no credentials or real data,
+   and examples outside the app's domain.
+4. Show `issue.md` to the developer. Only after they agree, run this command with the
+   matching title prefix:
+
+   ```sh
+   gh issue create --repo surveyjs/survey-library --title "[Feature request] <summary>" --body-file issue.md
+   ```
+
+   Use `surveyjs/survey-creator` for the builder's own UI.
+
+The full rules are in "Missing API or found a bug?" in `node_modules/survey-core/README.md`
+(<https://github.com/surveyjs/survey-library/blob/master/packages/survey-core/README.md#missing-api-or-found-a-bug>).
+The Survey Creator README has the same section.
+Report security problems by email to info@devsoftbaltic.com, never in a public issue.
+
 ## References
 
 - [references/theming.md](references/theming.md) — themes, `applyTheme`, token layers, adapters (authoritative overview)
