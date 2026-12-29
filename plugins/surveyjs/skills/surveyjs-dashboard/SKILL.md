@@ -103,10 +103,7 @@ Every page on surveyjs.io is available as raw Markdown by appending `.md` to its
 - API reference — `https://surveyjs.io/dashboard/documentation/api-reference/dashboard`,
   `.../idashboardoptions`, `.../idashboarditemoptions`
 
-Escalation order when stuck: reference file → official `.md` doc → matching demo source →
-[howtos-and-troubleshooting](https://github.com/surveyjs/surveyjs-howtos-and-troubleshooting)
-→ [llms.txt](https://surveyjs.io/llms.txt) for orientation. Prefer the doc pages and API
-reference over blog posts and summaries — both skew toward the pre-v3 Plotly-era API.
+Start with the relevant reference file, then read the official Markdown documentation and the matching demo source. Use [llms.txt](https://surveyjs.io/llms.txt) to find other SurveyJS resources.
 
 ## When SurveyJS is the problem
 

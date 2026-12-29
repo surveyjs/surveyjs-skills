@@ -115,8 +115,7 @@ localization.locales["en"]["visualizer_avg-price"] = "Average price";
   from Dashboard filtering.
 - The `index` argument `0` makes yours the default for that question type.
 
-Worked example (matrix-as-table and computed-average visualizers):
-<https://github.com/surveyjs/surveyjs-howtos-and-troubleshooting/blob/main/categories/data-visualization/custom-survey-data-visualizer.md>
+For details on the visualizer class and registration methods, see [`VisualizerBase`](https://surveyjs.io/dashboard/documentation/api-reference/visualizerbase.md) and [`VisualizationManager`](https://surveyjs.io/dashboard/documentation/api-reference/visualizationmanager.md).
 
 ## Table view and export
 

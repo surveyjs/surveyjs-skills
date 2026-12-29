@@ -102,9 +102,7 @@ this instead of guessing when a question falls outside the reference files:
   where `<framework>` is `reactjs`, `angular`, `vue3js`, or `vanillajs`
 - API reference — `https://surveyjs.io/form-library/documentation/api-reference/survey-data-model`
 
-Escalation order when stuck: reference file → official `.md` doc → matching demo source →
-[howtos-and-troubleshooting](https://github.com/surveyjs/surveyjs-howtos-and-troubleshooting)
-→ [llms.txt](https://surveyjs.io/llms.txt) for orientation.
+Start with the relevant reference file, then read the official Markdown documentation and the matching demo source. Use [llms.txt](https://surveyjs.io/llms.txt) to find other SurveyJS resources.
 
 Prefer these over blog posts and Stack Overflow answers, which skew toward the outdated
 patterns above.
