@@ -112,7 +112,6 @@ versions. Move the customization to design tokens — see `theming.md`.
 
 1. The matching demo's source: `https://surveyjs.io/form-library/examples/<name>/<framework>.md`
    where `<framework>` is `reactjs`, `angular`, `vue3js`, or `vanillajs`
-2. <https://github.com/surveyjs/surveyjs-howtos-and-troubleshooting> — problem/solution pairs
-   for issues not covered in the docs
+2. [Form Library troubleshooting](https://surveyjs.io/form-library/documentation/troubleshooting.md)
 3. <https://surveyjs.io/stay-updated/release-notes> — if the behavior changed after an upgrade
 4. <https://surveyjs.answerdesk.io/> — support forum

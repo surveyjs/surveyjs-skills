@@ -68,8 +68,4 @@ before forcing one.
 
 ## Still stuck
 
-Fetch the current doc as Markdown (`https://surveyjs.io/dashboard/documentation/<page>.md`),
-check the matching demo source
-(`https://surveyjs.io/dashboard/examples/<name>/<framework>.md`), then
-<https://github.com/surveyjs/surveyjs-howtos-and-troubleshooting> and the
-[survey-analytics issues](https://github.com/surveyjs/survey-analytics/issues).
+Fetch the current Dashboard documentation as Markdown (`https://surveyjs.io/dashboard/documentation/<page>.md`) and check the matching demo source (`https://surveyjs.io/dashboard/examples/<name>/<framework>.md`). If the problem persists, search the [survey-analytics issues](https://github.com/surveyjs/survey-analytics/issues).

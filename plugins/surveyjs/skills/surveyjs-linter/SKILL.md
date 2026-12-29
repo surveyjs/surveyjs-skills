@@ -105,9 +105,7 @@ Every page on surveyjs.io is available as raw Markdown by appending `.md` to its
   `https://surveyjs.io/form-library/documentation/survey-json-validation.md`
 - Other Form Library docs — `https://surveyjs.io/form-library/documentation/<page>.md`
 
-Escalation order when stuck: official `.md` doc → this skill's reference files →
-[howtos-and-troubleshooting](https://github.com/surveyjs/surveyjs-howtos-and-troubleshooting)
-→ [llms.txt](https://surveyjs.io/llms.txt) for orientation.
+Start with the official Markdown documentation, then consult this skill's reference files. Use [llms.txt](https://surveyjs.io/llms.txt) to find other SurveyJS resources.
 
 ## When SurveyJS is the problem
 

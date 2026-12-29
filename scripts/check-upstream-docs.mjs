@@ -168,6 +168,12 @@ const WATCHED = {
   "https://surveyjs.io/dashboard/documentation/api-reference/ivisualizationpaneloptions.md": [
     "surveyjs-dashboard/references/customization.md"
   ],
+  "https://surveyjs.io/dashboard/documentation/api-reference/visualizerbase.md": [
+    "surveyjs-dashboard/references/customization.md"
+  ],
+  "https://surveyjs.io/dashboard/documentation/api-reference/visualizationmanager.md": [
+    "surveyjs-dashboard/references/customization.md"
+  ],
   "https://surveyjs.io/dashboard/documentation/api-reference/visualizationpanel.md": [
     "surveyjs-dashboard/SKILL.md"
   ],
@@ -178,9 +184,6 @@ const WATCHED = {
     "surveyjs-dashboard/references/customization.md"
   ],
   "https://surveyjs.io/dashboard/examples/save-dashboard-state-to-local-storage/documentation.md": [
-    "surveyjs-dashboard/references/customization.md"
-  ],
-  "https://raw.githubusercontent.com/surveyjs/surveyjs-howtos-and-troubleshooting/main/categories/data-visualization/custom-survey-data-visualizer.md": [
     "surveyjs-dashboard/references/customization.md"
   ],
   "https://surveyjs.io/pdf-generator/documentation/overview.md": [
