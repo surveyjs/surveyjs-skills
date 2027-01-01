@@ -159,12 +159,14 @@ uses the root-`elements` form.
 
 ## Step 4 — validate before you hand it back
 
-Either route is fine; the second catches more.
+Run both checks; each finds errors that the other misses.
 
-**Against the shipped schema** — plain draft-07, so any JSON Schema validator works, and it
-rejects unknown properties, including every legacy alias.
+**Against the shipped schema** — plain draft-07, so any JSON Schema validator works. It finds
+values of the wrong type, such as `"isRequired": "yes"`, but it accepts unknown properties,
+legacy aliases, and unknown question types. A pass does not prove that a name exists.
 
-**Against the library itself:**
+**Against the library itself** — finds unknown properties, unknown question types, and values
+outside an enum:
 
 ```js
 import { Model } from "survey-core";
@@ -177,7 +179,10 @@ console.log(survey.jsonErrors);   // null or empty when the JSON is clean
 The options object goes to `fromJSON`, **not** to the `Model` constructor — `new Model(json)`
 loads without validating property values.
 
-Neither route catches one thing: a `visibleIf` / `enableIf` / `defaultValueExpression` that
+Neither check reports a legacy alias such as `hasOther`. Compare your property names with the
+guide's "Never emit these legacy aliases" list.
+
+Neither check catches a `visibleIf` / `enableIf` / `defaultValueExpression` that
 references a question name which does not exist. Expressions are not resolved against the
 document at load time, so that JSON validates cleanly and silently misbehaves at runtime.
 Check every expression's referenced names by hand.

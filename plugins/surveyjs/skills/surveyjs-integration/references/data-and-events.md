@@ -55,10 +55,10 @@ kept for compatibility. Use the `showSave*` names.
 
 Two mechanisms, depending on how often you want to write.
 
-**Per page** — set `sendResultOnPageNext` and handle `onPartialSend`:
+**Per page** — set `partialSendEnabled` and handle `onPartialSend`:
 
 ```js
-survey.sendResultOnPageNext = true;
+survey.partialSendEnabled = true;
 survey.onPartialSend.add((sender) => {
   fetch("/api/survey-progress", {
     method: "POST",
@@ -95,8 +95,15 @@ Demo: <https://surveyjs.io/form-library/examples/save-and-restore-user-responses
 
 ## File uploads
 
-Files are not embedded in `survey.data` by default — upload them to your own storage and
-store the returned URLs.
+By default, File Upload and Signature Pad questions store the content itself in `survey.data`
+as Base64, and `onUploadFiles` does not fire. To upload files to your own storage and keep only
+the returned URLs, set `storeDataAsText` to `false` on each of these questions:
+
+```json
+{ "type": "file", "name": "photo", "storeDataAsText": false }
+```
+
+Then handle the upload:
 
 ```js
 survey.onUploadFiles.add((sender, options) => {
@@ -142,7 +149,7 @@ Forgetting `options.complete()` leaves the survey stuck on the page.
 | Event | Fires when |
 | :-- | :-- |
 | `onComplete` | Survey submitted |
-| `onPartialSend` | Page changed with `sendResultOnPageNext` on |
+| `onPartialSend` | Page changed with `partialSendEnabled` on |
 | `onValueChanged` | Any answer changes |
 | `onCurrentPageChanged` | Navigation between pages |
 | `onServerValidateQuestions` | Leaving a page, for async validation |
