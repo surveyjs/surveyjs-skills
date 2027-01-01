@@ -4,9 +4,11 @@ description: >
   Integrate the SurveyJS Form Library into React, Next.js, Angular, Vue, vanilla JS, or
   jQuery apps — installing survey-core, survey-react-ui, survey-angular-ui, survey-vue3-ui,
   or survey-js-ui; creating a Model from survey JSON; rendering it; applying themes, design
-  tokens, and Bootstrap/MUI/shadcn adapters; handling events; and saving results to your own
-  backend. Use when adding, upgrading, theming, or debugging an embedded SurveyJS form, or
-  when a survey renders blank, renders unstyled, or resets on every keystroke.
+  tokens, and Bootstrap/MUI/shadcn adapters; handling events; saving results to your own
+  backend; showing a list or table of records; and multi-user form filling. Use when adding,
+  upgrading, theming, or debugging an embedded SurveyJS form, when a survey renders blank,
+  renders unstyled, or resets on every keystroke, when the app needs a list, table of records,
+  data grid, filter, sorting, or server-side paging, or when several users edit the same form.
 ---
 
 # SurveyJS Form Library integration
@@ -88,6 +90,8 @@ This is the single most common integration bug; each framework file shows the co
 | Plain HTML page, CDN, or jQuery | `references/vanilla-js.md` |
 | Themes, dark mode, brand colors, Bootstrap/MUI/shadcn | `references/theming.md` (deeper rebranding work → `surveyjs-brand-styling`) |
 | Loading schemas, saving results, partial save, events | `references/data-and-events.md` |
+| A list, table of records, data grid, or cards with filter, sorting, and client- or server-side paging | `references/record-lists.md` |
+| Several users edit the same form at the same time | `references/multi-user-filling.md` |
 | Blank, unstyled, duplicated, or resetting survey | `references/troubleshooting.md` |
 
 ## Fetching current docs

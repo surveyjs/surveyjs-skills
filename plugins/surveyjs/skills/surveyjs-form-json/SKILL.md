@@ -173,6 +173,9 @@ Check every expression's referenced names by hand.
 
 The [Form Library examples](https://surveyjs.io/form-library/examples/overview.md) show how to use conditional logic, matrix questions, dynamic panels, choice questions, and scoring in a survey. Check the properties you use against the authoring guide and schema from the installed package, then validate the survey JSON schema as in Step 4.
 
+To show a list of records with a Filter control, sorting, and paging, read
+`surveyjs-integration/references/record-lists.md`.
+
 For the built-in **Other** choice, read [references/built-in-other-choice.md](references/built-in-other-choice.md). It covers
 the correct JSON, result shape, and when to use `storeOthersAsComment`.
 

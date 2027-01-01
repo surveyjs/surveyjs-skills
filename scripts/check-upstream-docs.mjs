@@ -60,6 +60,33 @@ const WATCHED = {
   "https://surveyjs.io/documentation/backend-integration.md": [
     "surveyjs-integration/references/data-and-events.md"
   ],
+  "https://surveyjs.io/form-library/examples/data-grid-view/reactjs.md": [
+    "surveyjs-integration/references/record-lists.md"
+  ],
+  "https://surveyjs.io/form-library/examples/record-list-view/reactjs.md": [
+    "surveyjs-integration/references/record-lists.md"
+  ],
+  "https://surveyjs.io/form-library/examples/filtering-in-matrices/reactjs.md": [
+    "surveyjs-integration/references/record-lists.md"
+  ],
+  "https://surveyjs.io/form-library/examples/filtering-in-dynamic-panel/reactjs.md": [
+    "surveyjs-integration/references/record-lists.md"
+  ],
+  "https://surveyjs.io/form-library/examples/sorting-in-matrices/reactjs.md": [
+    "surveyjs-integration/references/record-lists.md"
+  ],
+  "https://surveyjs.io/form-library/examples/paging-in-matrices/reactjs.md": [
+    "surveyjs-integration/references/record-lists.md"
+  ],
+  "https://surveyjs.io/form-library/documentation/implement-a-data-source.md": [
+    "surveyjs-integration/references/record-lists.md"
+  ],
+  "https://surveyjs.io/form-library/documentation/api-reference/questionfiltermodel.md": [
+    "surveyjs-integration/references/record-lists.md"
+  ],
+  "https://surveyjs.io/form-library/documentation/multi-user-form-filling.md": [
+    "surveyjs-integration/references/multi-user-filling.md"
+  ],
   "https://surveyjs.io/form-library/documentation/survey-json-validation.md": [
     "surveyjs-linter/SKILL.md",
     "surveyjs-linter/references/api.md",
