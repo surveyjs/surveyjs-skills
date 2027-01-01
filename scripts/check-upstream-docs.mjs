@@ -87,6 +87,9 @@ const WATCHED = {
   "https://surveyjs.io/form-library/documentation/multi-user-form-filling.md": [
     "surveyjs-integration/references/multi-user-filling.md"
   ],
+  "https://surveyjs.io/form-library/documentation/customize-question-types/create-composite-question-types.md": [
+    "surveyjs-form-json/references/reusable-question-groups.md"
+  ],
   "https://surveyjs.io/form-library/documentation/survey-json-validation.md": [
     "surveyjs-linter/SKILL.md",
     "surveyjs-linter/references/api.md",

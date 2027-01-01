@@ -4,8 +4,10 @@ description: >
   Author, edit, or debug SurveyJS survey/form JSON — question types, pages, panels, choices,
   validators, conditional visibility (visibleIf / enableIf), expressions, triggers, matrices,
   dynamic panels, localization, and quiz scoring. Use whenever writing or changing a survey
-  JSON definition, when a property seems to be ignored, when survey JSON fails to load, or
-  when you are unsure whether a question type or property name exists.
+  JSON definition, when a form needs a reusable group of questions (an address, contact
+  details), has the same fields twice, or must store a nested object in the data, when a
+  property seems to be ignored, when survey JSON fails to load, or when you are unsure whether
+  a question type or property name exists.
 ---
 
 # SurveyJS survey JSON
@@ -109,7 +111,10 @@ to use it*. When they disagree, the local schema wins.
 
 The guide opens with an **Output rules** section. Apply all of its content rules:
 
-- Only the `type` strings the guide lists. There are no others.
+- Only the `type` strings the guide lists. There are no others, with one exception: types that
+  the app itself registers with `ComponentCollection`. Before writing JSON, search the project
+  for `ComponentCollection` and reuse a registered type that fits. To add one, read
+  [references/reusable-question-groups.md](references/reusable-question-groups.md).
 - Only property names listed for that type; never invent one, never carry one over from
   another type.
 - Enum values exactly as written.
@@ -169,12 +174,27 @@ references a question name which does not exist. Expressions are not resolved ag
 document at load time, so that JSON validates cleanly and silently misbehaves at runtime.
 Check every expression's referenced names by hand.
 
+**If the JSON uses a type registered with `ComponentCollection`**, the shipped schema does not
+list it, and a `Model` reports an error unless the type is registered. Use one or both of these
+checks:
+
+- Register the type first, then run the `Model` check above.
+- Pass the definition to the linter (`surveyjs-linter`) in `options.components`, an object keyed
+  by the type name: `{ address: { elementsJSON: [...] } }`. An array is ignored without an error.
+
+Without the definition, the linter reports an unregistered type only as `info`. Registering the
+type removes that finding, but a wrong inner name such as `{deliveryAddress.contry}` is found
+only when `options.components` is passed too.
+
 ## Find worked examples
 
 The [Form Library examples](https://surveyjs.io/form-library/examples/overview.md) show how to use conditional logic, matrix questions, dynamic panels, choice questions, and scoring in a survey. Check the properties you use against the authoring guide and schema from the installed package, then validate the survey JSON schema as in Step 4.
 
 To show a list of records with a Filter control, sorting, and paging, read
 `surveyjs-integration/references/record-lists.md`.
+
+For a group of fields that appears more than once or must be stored as an object, such as an
+address, read [references/reusable-question-groups.md](references/reusable-question-groups.md).
 
 For the built-in **Other** choice, read [references/built-in-other-choice.md](references/built-in-other-choice.md). It covers
 the correct JSON, result shape, and when to use `storeOthersAsComment`.
@@ -230,7 +250,8 @@ Report security problems by email to info@devsoftbaltic.com, never in a public i
 ## Before you finish
 
 - [ ] The guide and schema you used came from the installed version, stamp checked
-- [ ] Every `type` appears in the guide's Question types section
+- [ ] Every `type` appears in the guide's Question types section or is registered by the app with
+      `ComponentCollection`
 - [ ] No property invented, and none borrowed from a different question type
 - [ ] No legacy alias — the guide lists them explicitly as "never emit"
 - [ ] Complete survey (`pages` / `elements`), not a standalone question, unless a fragment was requested
