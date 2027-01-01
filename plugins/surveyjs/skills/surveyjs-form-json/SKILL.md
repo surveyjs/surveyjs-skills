@@ -43,14 +43,14 @@ Two reasons memory is the worst available source here:
 
 ## Step 1 — resolve the shipped artifacts
 
-Both files sit in the installed package, so they describe **the version this project actually
+These files sit in the installed package, so they describe **the version this project actually
 runs**:
 
 | File | What it is |
 | :-- | :-- |
 | `survey-core/llms/survey-json-authoring.md` | Authoring guide — every question type, its properties, defaults and examples |
 | `survey-core/surveyjs_definition.json` | JSON Schema (draft-07) of the whole survey JSON — the authority on names |
-| `survey-core/llms.txt` | Short orientation on the library |
+| `survey-core/llms.txt` | Index of guides and demos by task |
 
 `survey-core` is usually a *transitive* dependency, pulled in by `survey-react-ui` /
 `survey-angular-ui` / `survey-vue3-ui` / `survey-js-ui`, so do not assume a top-level folder.
@@ -59,6 +59,14 @@ Resolve the package directory, then read the files from disk by path:
 ```bash
 node -p "require('path').dirname(require.resolve('survey-core'))"   # package directory
 npm ls survey-core                                                  # installed version
+```
+
+If the first command reports `Cannot find module 'survey-core'`, the package can still be
+installed: pnpm does not expose transitive dependencies. Resolve it through the renderer that the
+project uses:
+
+```bash
+node -p "require('path').dirname(require.resolve('survey-core', {paths: [require.resolve('survey-react-ui')]}))"
 ```
 
 The package declares an `exports` map that does not list these files, so
@@ -187,6 +195,11 @@ type removes that finding, but a wrong inner name such as `{deliveryAddress.cont
 only when `options.components` is passed too.
 
 ## Find worked examples
+
+Before you say that SurveyJS cannot do something, or write custom code for it, look for the
+feature in the reference files of this skill, then in the index (`survey-core/llms.txt`, see
+Step 1), then in the demo index linked below. "Fetching current docs" in `surveyjs-integration`
+explains how to open a page and how to look up one API member.
 
 The [Form Library examples](https://surveyjs.io/form-library/examples/overview.md) show how to use conditional logic, matrix questions, dynamic panels, choice questions, and scoring in a survey. Check the properties you use against the authoring guide and schema from the installed package, then validate the survey JSON schema as in Step 4.
 

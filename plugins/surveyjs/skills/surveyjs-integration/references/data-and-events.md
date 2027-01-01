@@ -91,7 +91,7 @@ apply a subset without clearing the rest — useful for prefilling from a user p
 survey.mergeData({ email: user.email, fullName: user.name });
 ```
 
-Demo: <https://surveyjs.io/form-library/examples/survey-editprevious/>
+Demo: <https://surveyjs.io/form-library/examples/save-and-restore-user-responses-to-complete-survey/documentation.md>
 
 ## File uploads
 
@@ -148,7 +148,8 @@ Forgetting `options.complete()` leaves the survey stuck on the page.
 | `onServerValidateQuestions` | Leaving a page, for async validation |
 | `onUploadFiles` / `onDownloadFile` / `onClearFiles` | File question activity |
 
-Full list: <https://surveyjs.io/form-library/documentation/api-reference/survey-data-model>
+Full list: search `typings/src/survey.d.ts` in the installed `survey-core` package for
+`EventBase<SurveyModel`. Do not open the `SurveyModel` API reference page; it is very large.
 
 ## Reading state
 

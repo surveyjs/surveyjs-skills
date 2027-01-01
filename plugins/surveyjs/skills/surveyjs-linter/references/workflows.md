@@ -3,7 +3,7 @@
 The Node file-linting script, `package.json` npm script, and CI step are in the official
 documentation — copy them from there, do not invent a CLI:
 
-<https://surveyjs.io/form-library/documentation/survey-json-validation#use-the-surveyjs-linter>
+<https://surveyjs.io/form-library/documentation/survey-json-validation.md#use-the-surveyjs-linter>
 
 This file covers glue the docs do not: running inside the application's setup, gating a Survey
 Creator save, checking untrusted JSON from an API, and linting JSON you just generated.

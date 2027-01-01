@@ -100,8 +100,8 @@ Every page on surveyjs.io is available as raw Markdown by appending `.md` to its
 - Demo index — `https://surveyjs.io/dashboard/examples/overview.md`
 - Demo, framework source — `https://surveyjs.io/dashboard/examples/<name>/<framework>.md`
   where `<framework>` is `reactjs`, `angular`, `vue3js`, `jquery`, or `vanillajs`
-- API reference — `https://surveyjs.io/dashboard/documentation/api-reference/dashboard`,
-  `.../idashboardoptions`, `.../idashboarditemoptions`
+- API reference — `https://surveyjs.io/dashboard/documentation/api-reference/dashboard.md`,
+  `.../idashboardoptions.md`, `.../idashboarditemoptions.md`
 
 Start with the relevant reference file, then read the official Markdown documentation and the matching demo source. Use [llms.txt](https://surveyjs.io/llms.txt) to find other SurveyJS resources.
 

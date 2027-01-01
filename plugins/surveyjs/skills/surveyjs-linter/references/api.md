@@ -2,8 +2,7 @@
 
 Public function signatures, result and finding fields, rule severity, suppressions, and the
 `knownVariables` / `knownFunctions` / `components` options are documented at
-<https://surveyjs.io/form-library/documentation/survey-json-validation#use-the-surveyjs-linter>
-(Markdown: `https://surveyjs.io/form-library/documentation/survey-json-validation.md`).
+<https://surveyjs.io/form-library/documentation/survey-json-validation.md#use-the-surveyjs-linter>.
 Fetch that page rather than restating those tables.
 
 Everything below is **not** on that page: TypeScript shapes as shipped, `messageData`, how

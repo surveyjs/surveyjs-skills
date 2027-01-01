@@ -111,10 +111,13 @@ Every page on surveyjs.io is available as Markdown by appending `.md`:
 - `https://surveyjs.io/survey-creator/documentation/<page>.md`
 - Get started, per framework — `get-started-react`, `get-started-angular`, `get-started-vue`,
   `get-started-html-css-javascript`
-- API reference — `https://surveyjs.io/survey-creator/documentation/api-reference/survey-creator`
+- One class, property, method, or event — do not open the `SurveyCreatorModel` API reference
+  page; it has over 110,000 characters. If the SurveyJS MCP server is connected and has the tool
+  `lookup_api`, call it. Otherwise search the `.d.ts` files in the `typings` folder of the
+  installed `survey-creator-core` package; the descriptions are in the comments.
 
 Unlike `survey-core`, the Creator packages ship **no** generated authoring guide or JSON schema,
-so there is no version-exact artifact on disk to read. When a detail matters, fetch the doc.
+so the typings are the only version-exact reference on disk. For anything else, fetch the doc.
 
 Start with the [customization reference](references/customization.md), then read the official Markdown documentation and the matching demo source. The [Survey Creator examples](https://surveyjs.io/survey-creator/examples/overview.md) include examples for the property grid and custom question types. Use [llms.txt](https://surveyjs.io/llms.txt) to find related resources.
 
