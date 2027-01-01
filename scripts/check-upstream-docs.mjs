@@ -30,6 +30,10 @@ const WATCHED = {
     "surveyjs-pdf-generator/SKILL.md",
     "surveyjs-response-extractor/SKILL.md"
   ],
+  "https://surveyjs.io/form-library/examples/overview.md": [
+    "surveyjs-integration/SKILL.md",
+    "surveyjs-form-json/SKILL.md"
+  ],
   "https://surveyjs.io/form-library/documentation/get-started-react.md": [
     "surveyjs-integration/references/react.md"
   ],
@@ -58,6 +62,9 @@ const WATCHED = {
     "surveyjs-brand-styling/references/theme-adapters.md"
   ],
   "https://surveyjs.io/documentation/backend-integration.md": [
+    "surveyjs-integration/references/data-and-events.md"
+  ],
+  "https://surveyjs.io/form-library/examples/save-and-restore-user-responses-to-complete-survey/documentation.md": [
     "surveyjs-integration/references/data-and-events.md"
   ],
   "https://surveyjs.io/form-library/examples/data-grid-view/reactjs.md": [
@@ -140,6 +147,9 @@ const WATCHED = {
     "surveyjs-creator-customization/references/customization.md"
   ],
   "https://surveyjs.io/survey-creator/documentation/api-reference/questiontoolbox.md": [
+    "surveyjs-creator-customization/references/customization.md"
+  ],
+  "https://surveyjs.io/survey-creator/documentation/customize-survey-creation-process.md": [
     "surveyjs-creator-customization/references/customization.md"
   ],
   "https://surveyjs.io/survey-creator/documentation/property-grid-customization.md": [

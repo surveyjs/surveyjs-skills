@@ -3,7 +3,7 @@
 The rule list and default severities are in the official documentation — fetch them from there
 rather than hardcoding a list that can drift:
 
-<https://surveyjs.io/form-library/documentation/survey-json-validation#use-the-surveyjs-linter>
+<https://surveyjs.io/form-library/documentation/survey-json-validation.md#use-the-surveyjs-linter>
 
 This file is the example JSON, real `renderFindings` output, and the fix for each rule. Read it
 before explaining or suppressing a finding.

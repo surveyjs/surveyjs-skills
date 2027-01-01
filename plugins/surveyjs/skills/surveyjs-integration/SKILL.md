@@ -96,20 +96,30 @@ This is the single most common integration bug; each framework file shows the co
 
 ## Fetching current docs
 
-Every page on surveyjs.io is available as raw Markdown by appending `.md` to its URL. Use
-this instead of guessing when a question falls outside the reference files:
+Before you say that SurveyJS cannot do something, or write custom code for it, look for the
+feature in the reference files of this skill, then in the index:
+
+- Index of guides and demos by task — `llms.txt` in the folder of the installed `survey-core`
+  package. Read it from disk; Step 1 of `surveyjs-form-json` explains how to find the folder.
+  Use <https://surveyjs.io/llms.txt> for the other products, or if the file is missing.
+- Demo index, if the index does not list the feature —
+  <https://surveyjs.io/form-library/examples/overview.md>
+
+Open only the page you need, as Markdown:
 
 - Docs — `https://surveyjs.io/form-library/documentation/<page>.md`
-- Demo index — `https://surveyjs.io/form-library/examples/overview.md`
 - Demo, framework-neutral — `https://surveyjs.io/form-library/examples/<name>/documentation.md`
 - Demo, framework source — `https://surveyjs.io/form-library/examples/<name>/<framework>.md`
   where `<framework>` is `reactjs`, `angular`, `vue3js`, or `vanillajs`
-- API reference — `https://surveyjs.io/form-library/documentation/api-reference/survey-data-model`
 
-Start with the relevant reference file, then read the official Markdown documentation and the matching demo source. Use [llms.txt](https://surveyjs.io/llms.txt) to find other SurveyJS resources.
+For one class, property, method, or event, do not open an API reference page: it can have
+almost 200,000 characters. If the SurveyJS MCP server is connected and has the tool
+`lookup_api`, call it. Otherwise search the typings (`.d.ts`) in the installed
+`survey-core` package.
 
-Prefer these over blog posts and Stack Overflow answers, which skew toward the outdated
-patterns above.
+The website describes the latest version. If a page and the installed package differ, the
+package is right for this project. Prefer both over blog posts and Stack Overflow answers,
+which skew toward the outdated patterns above.
 
 ## When SurveyJS is the problem
 

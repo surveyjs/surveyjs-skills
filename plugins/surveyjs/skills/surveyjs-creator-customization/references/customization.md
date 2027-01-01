@@ -20,10 +20,9 @@ Code: [Limit Question Instances and Panel Nesting](https://surveyjs.io/survey-cr
 Pick the API by the shape of the rule:
 
 - **Per survey** ("at most one Signature", "at most 3 file uploads"):
-  [`onAllowAddElement`](https://surveyjs.io/survey-creator/documentation/api-reference/survey-creator.md#onAllowAddElement).
-  It is re-evaluated after every add, copy, convert and delete, and one `allow = false` covers
-  the toolbox, the "Add Question" menu, the convert menu and Duplicate — so do not add separate
-  checks for those paths.
+  `onAllowAddElement`. It is re-evaluated after every add, copy, convert and delete, and one
+  `allow = false` covers the toolbox, the "Add Question" menu, the convert menu and
+  Duplicate — so do not add separate checks for those paths.
 - **Per container** ("no matrices inside a Dynamic Panel"):
   [`forbiddenNestedElements`](https://surveyjs.io/survey-creator/documentation/api-reference/icreatoroptions.md#forbiddenNestedElements),
   a constructor option or a Creator property. `onAllowAddElement` cannot express this — it
@@ -174,8 +173,7 @@ On v3, a per-project list of visible properties that should live in a reviewed f
 preset's `propertyGrid` section — see `ui-presets.md`.
 
 Code and option names: [Hide Properties from the Property Grid](https://surveyjs.io/survey-creator/documentation/property-grid-customization.md#hide-properties-from-the-property-grid),
-the [`onPropertyShowing`](https://surveyjs.io/survey-creator/documentation/api-reference/survey-creator.md#onPropertyShowing)
-reference, and the runnable [Remove Properties from the Property Grid](https://surveyjs.io/survey-creator/examples/remove-properties-from-property-grid/documentation.md)
+the `onPropertyShowing` comment in the `survey-creator-core` typings, and the runnable [Remove Properties from the Property Grid](https://surveyjs.io/survey-creator/examples/remove-properties-from-property-grid/documentation.md)
 example.
 
 The event was called `onShowingProperty` before v2, and snippets written for it set
@@ -208,7 +206,7 @@ Survey Creator omits values that match the configured defaults from the saved su
 To apply the same defaults when rendering that JSON with Form Library, pass the same options
 to `new SurveyModel(surveyJson, surveyOptions)`. To save an initial property value in the
 survey JSON, assign a value that differs from the default in an element creation event.
-See [Customize Survey Elements on Creation](https://surveyjs.io/survey-creator/documentation/customize-survey-creation-process#customize-survey-elements-on-creation).
+See [Customize Survey Elements on Creation](https://surveyjs.io/survey-creator/documentation/customize-survey-creation-process.md#customize-survey-elements-on-creation).
 
 Use `getLocaleStrings` from `survey-core` to override default button captions and other
 locale-backed defaults. Apply the same locale overrides in the application that renders the
@@ -230,8 +228,8 @@ function with that name, and the `survey-core` dictionary has no `pehelp` object
 ### The property grid is a survey
 
 It is a survey in which every property is a question and every category is a page — or a panel
-when [`propertyGridNavigationMode`](https://surveyjs.io/survey-creator/documentation/api-reference/survey-creator.md#propertyGridNavigationMode)
-is `"accordion"` — which is why it can be customised with the same tools as any other survey.
+when `propertyGridNavigationMode` is `"accordion"` — which is why it can be customised with the
+same tools as any other survey.
 To reach that survey instance, handle `onSurveyInstanceCreated` and check for the
 `"property-grid"` area:
 
@@ -262,8 +260,7 @@ What the example leaves implicit:
 - **It runs per selection.** The property grid survey is rebuilt each time a different element
   is selected, so the handler fires for each one.
 - **It does not touch the Logic tab.** Conditions also stay editable there; set
-  [`showLogicTab`](https://surveyjs.io/survey-creator/documentation/api-reference/survey-creator.md#showLogicTab)
-  to `false` if logic should be off-limits entirely.
+  `showLogicTab` to `false` if logic should be off-limits entirely.
 - **It hides editors, not data.** Conditions already in the survey JSON stay, and the JSON
   Editor tab still shows them. If another system must own the logic, strip or validate those
   properties on save.

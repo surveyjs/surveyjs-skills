@@ -23,11 +23,9 @@ description: >
 shapes, the rule list, severity and suppression options, custom variables/functions/components,
 the Node file-linting script, and CI wiring are all at:
 
-<https://surveyjs.io/form-library/documentation/survey-json-validation#use-the-surveyjs-linter>
+<https://surveyjs.io/form-library/documentation/survey-json-validation.md#use-the-surveyjs-linter>
 
-Fetch the Markdown form when you need the current API:
-
-`https://surveyjs.io/form-library/documentation/survey-json-validation.md`
+Fetch that page when you need the current API.
 
 Not this skill:
 
@@ -92,7 +90,7 @@ State these rather than implying the survey is defect-free:
 
 | Task | Read |
 | :-- | :-- |
-| Official import, usage, results, rules, options, Node/CI | [Survey JSON Validation](https://surveyjs.io/form-library/documentation/survey-json-validation#use-the-surveyjs-linter) |
+| Official import, usage, results, rules, options, Node/CI | [Survey JSON Validation](https://surveyjs.io/form-library/documentation/survey-json-validation.md#use-the-surveyjs-linter) |
 | Example JSON, real `renderFindings` output, and the fix per rule | [references/rules.md](references/rules.md) |
 | TypeScript shapes, `messageData`, `path`, `reproduction`, runtime coupling | [references/api.md](references/api.md) |
 | Survey Creator save gate, untrusted API input, generated JSON | [references/workflows.md](references/workflows.md) |
